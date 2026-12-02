@@ -1,70 +1,70 @@
-# Formatador de Código — Firefox
+# Code Formatter — Firefox
 
-Extensão para o Mozilla Firefox que permite formatar JSON e indentar excertos de código Java diretamente numa página web, sem recorrer a editores externos ou serviços online.
+A Mozilla Firefox extension that formats JSON and indents Java code snippets directly on a web page, without requiring external editors or online services.
 
-Útil para consultar respostas de APIs, logs e excertos de código apresentados sem indentação adequada.
+Useful for inspecting API responses, logs, and code snippets that are not properly indented.
 
 ![Firefox](https://img.shields.io/badge/Firefox-WebExtension-FF7139?logo=firefoxbrowser&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-blue)
 ![Version](https://img.shields.io/badge/version-1.1.2-blue)
 
-## Funcionalidades
+## Features
 
-- Seleção visual de elementos da página, com destaque ao passar o rato.
-- Deteção automática de JSON válido e indentação com dois espaços.
-- Preservação da ordem das chaves, chaves duplicadas, literais numéricos e escapes das strings JSON.
-- Indentação de excertos Java com quatro espaços, tendo em consideração chavetas, comentários, strings e text blocks.
-- Formatação diretamente na página ou numa janela modal, quando existe texto previamente selecionado.
-- Cancelamento da seleção através da tecla `Esc` ou de um novo clique no ícone da extensão.
-- Processamento inteiramente local, sem dependências externas em tempo de execução.
+- Visual selection of page elements, with highlighting on hover.
+- Automatic detection of valid JSON and indentation with two spaces.
+- Preserves key order, duplicate keys, numeric literals, and JSON string escapes.
+- Indents Java snippets with four spaces, accounting for braces, comments, strings, and text blocks.
+- Formats directly on the page or in a modal window when text has already been selected.
+- Cancels selection with the `Esc` key or by clicking the extension icon again.
+- Fully local processing, with no external runtime dependencies.
 
-## Instalação
+## Installation
 
-### Instalação temporária para desenvolvimento
+### Temporary installation for development
 
-1. Clonar ou descarregar este repositório.
-2. Abrir o Firefox e navegar para `about:debugging#/runtime/this-firefox`.
-3. Selecionar **Carregar extra temporário** (*Load Temporary Add-on*).
-4. Selecionar o ficheiro `manifest.json` na raiz do projeto.
-5. Aceder a uma página web e clicar no ícone da extensão.
+1. Clone or download this repository.
+2. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
+3. Select **Load Temporary Add-on**.
+4. Select the `manifest.json` file in the project root.
+5. Open a web page and click the extension icon.
 
-A instalação temporária é removida quando o Firefox é reiniciado.
+Temporary installation is removed when Firefox is restarted.
 
-### Instalação permanente
+### Permanent installation
 
-Nas versões normais do Firefox, a extensão deve ser assinada pela Mozilla. Para distribuição pública ou privada, submeter o pacote no [Portal do Programador de Extras da Mozilla](https://addons.mozilla.org/developers/).
+For standard Firefox releases, the extension must be signed by Mozilla. For public or private distribution, submit the package through the [Mozilla Add-on Developer Hub](https://addons.mozilla.org/developers/).
 
-Após a assinatura, instalar o ficheiro `.xpi` disponibilizado pela Mozilla ou instalar a extensão a partir da respetiva página no Firefox Add-ons, caso seja publicada.
+After signing, install the `.xpi` file provided by Mozilla or install the extension from its Firefox Add-ons page, if it is published.
 
-## Como utilizar
+## How to Use
 
-### Formatar um elemento da página
+### Format a page element
 
-1. Abrir uma página que contenha JSON ou código Java.
-2. Clicar no ícone da extensão na barra de ferramentas do Firefox.
-3. Passar o rato sobre o elemento pretendido. Uma moldura azul indica o elemento selecionável.
-4. Clicar no elemento para o substituir pelo código indentado.
+1. Open a page containing JSON or Java code.
+2. Click the extension icon in the Firefox toolbar.
+3. Hover over the desired element. A blue outline indicates an selectable element.
+4. Click the element to replace it with the indented code.
 
-Para repor o conteúdo original, recarregar a página. Para cancelar antes de selecionar, pressionar `Esc` ou clicar novamente no ícone da extensão.
+To restore the original content, reload the page. To cancel before selecting an element, press `Esc` or click the extension icon again.
 
-### Formatar apenas um excerto de texto
+### Format only a text excerpt
 
-1. Selecionar o texto pretendido com o rato.
-2. Clicar no ícone da extensão.
-3. Clicar num elemento da página.
-4. Consultar o resultado numa janela modal, sem substituir o elemento original.
+1. Select the desired text with the mouse.
+2. Click the extension icon.
+3. Click a page element.
+4. View the result in a modal window without replacing the original element.
 
-## Exemplos
+## Examples
 
 ### JSON
 
-Antes:
+Before:
 
 ```json
 {"id":1,"name":"Example","active":true,"items":[1,2,3]}
 ```
 
-Depois:
+After:
 
 ```json
 {
@@ -81,7 +81,7 @@ Depois:
 
 ### Java
 
-Antes:
+Before:
 
 ```java
 public class Example {
@@ -93,7 +93,7 @@ System.out.println("Hello");
 }
 ```
 
-Depois:
+After:
 
 ```java
 public class Example {
@@ -105,61 +105,61 @@ public class Example {
 }
 ```
 
-## Estrutura do projeto
+## Project Structure
 
 ```text
 .
-├── manifest.json    # Configuração e permissões da extensão (Manifest V3)
-├── background.js    # Ativação da extensão e injeção do seletor
-├── picker.js        # Seleção de elementos e lógica de formatação
-├── icon.svg         # Ícone da extensão
-└── README.md        # Documentação do projeto
+├── manifest.json    # Extension configuration and permissions (Manifest V3)
+├── background.js    # Extension activation and selector injection
+├── picker.js        # Element selection and formatting logic
+├── icon.svg         # Extension icon
+└── README.md        # Project documentation
 ```
 
-## Tecnologias
+## Technologies
 
 - JavaScript (Vanilla JS)
 - Firefox WebExtensions API
 - Manifest V3
-- HTML e CSS
+- HTML and CSS
 - SVG
 
-Não é necessário instalar dependências nem executar um processo de build.
+No dependencies need to be installed and no build process needs to be run.
 
-## Permissões e privacidade
+## Permissions and Privacy
 
-| Permissão | Finalidade |
+| Permission | Purpose |
 | --- | --- |
-| `activeTab` | Acesso temporário ao separador ativo quando o utilizador ativa a extensão. |
-| `scripting` | Injeção do script de seleção e formatação na página. |
+| `activeTab` | Temporary access to the active tab when the user activates the extension. |
+| `scripting` | Injects the selection and formatting script into the page. |
 
-A extensão não recolhe nem transmite dados, não utiliza serviços externos e não guarda o código processado. A formatação ocorre localmente no navegador.
+The extension does not collect or transmit data, use external services, or store processed code. Formatting takes place locally in the browser.
 
-## Limitações
+## Limitations
 
-- A formatação Java é baseada em regras de indentação, não num parser completo. Não reorganiza instruções escritas na mesma linha nem valida a sintaxe Java.
-- Texto que não seja JSON válido e contenha chavetas ou ponto e vírgula pode ser interpretado como Java.
-- A substituição de um elemento pode remover os seus componentes internos e respetivos eventos. Para evitar alterações à página, utilizar a seleção de texto com apresentação numa janela modal.
-- A extensão não funciona em páginas onde o Firefox restringe a injeção de scripts, como determinadas páginas internas do navegador.
+- Java formatting is based on indentation rules, not a complete parser. It does not reorganize instructions written on the same line or validate Java syntax.
+- Text that is not valid JSON and contains braces or semicolons may be interpreted as Java.
+- Replacing an element may remove its internal components and associated events. To avoid changing the page, use text selection with display in a modal window.
+- The extension does not work on pages where Firefox restricts script injection, such as certain internal browser pages.
 
-## Empacotamento e distribuição
+## Packaging and Distribution
 
-Na raiz do projeto, executar:
+From the project root, run:
 
 ```bash
-zip formatador-firefox.zip manifest.json background.js picker.js icon.svg
+zip firefox-formatter.zip manifest.json background.js picker.js icon.svg
 ```
 
-Em alternativa, no PowerShell:
+Alternatively, in PowerShell:
 
 ```powershell
-Compress-Archive -Path manifest.json,background.js,picker.js,icon.svg -DestinationPath formatador-firefox.zip -Force
+Compress-Archive -Path manifest.json,background.js,picker.js,icon.svg -DestinationPath firefox-formatter.zip -Force
 ```
 
-Submeter o ZIP no portal da Mozilla. O ficheiro `manifest.json` deve estar na raiz do pacote.
+Submit the ZIP file through the Mozilla Developer Hub. The `manifest.json` file must be in the root of the package.
 
-Ao preparar uma nova versão, atualizar o campo `version` no `manifest.json` e manter o identificador `browser_specific_settings.gecko.id` para garantir a continuidade das atualizações.
+When preparing a new release, update the `version` field in `manifest.json` and keep the `browser_specific_settings.gecko.id` identifier to ensure update continuity.
 
-## Contribuições
+## Contributing
 
-Sugestões, correções de erros e propostas de novas funcionalidades podem ser apresentadas através de issues ou pull requests.
+Suggestions, bug fixes, and proposals for new features may be submitted through issues or pull requests.
