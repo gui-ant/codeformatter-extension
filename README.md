@@ -54,10 +54,10 @@ Press `Esc` or click the extension icon again to cancel. Reload the page to rest
 
 ## Packaging
 
-Build first, then create an archive with the manifest at its root:
+Create the build and archive with the manifest at its root:
 
 ```powershell
-Compress-Archive -Path manifest.json,background.js,icon.svg,dist -DestinationPath firefox-formatter.zip -Force
+.\bundle.ps1 -FileName firefox-formatter.zip
 ```
 
 The archive must include `dist/picker.js` and both `.wasm` files under `dist/`. Submit the ZIP through the Mozilla Developer Hub. When preparing a release, update the version in `manifest.json` and the badge above; keep the Gecko extension ID unchanged for update continuity.
