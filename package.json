@@ -1,0 +1,17 @@
+{
+  "name": "extensions-firefox-codeformatter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "highlight.js": "11.11.1",
+    "prettier": "3.10.2",
+    "prettier-plugin-java": "2.12.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.1"
+  }
+}
