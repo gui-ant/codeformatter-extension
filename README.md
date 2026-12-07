@@ -1,10 +1,10 @@
-# Code Formatter — Firefox
+# Code Formatter — Firefox and Chrome
 
 A Firefox extension that formats supported code locally in the browser. It uses language metadata when available and conservative source detection otherwise. Unsupported, invalid, or ambiguous code is left unchanged.
 
 ![Firefox](https://img.shields.io/badge/Firefox-WebExtension-FF7139?logo=firefoxbrowser&logoColor=white)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-blue)
-![Version](https://img.shields.io/badge/version-1.1.2-blue)
+![Version](https://img.shields.io/badge/version-2.0.0-blue)
 
 ## Supported languages
 
@@ -25,9 +25,12 @@ Requires Node.js and npm. From the project root:
 npm ci
 npm test
 npm run build
+npm run build:chrome
 ```
 
 The build creates `dist/picker.js` and copies the Java and web-tree-sitter WebAssembly assets into `dist/`. These are required at runtime; do not install the extension from the source tree before running the build.
+
+The Chrome build creates a self-contained extension in `build/chrome/`. Both builds use the same formatter and detection code.
 
 ## Installation
 
@@ -40,9 +43,16 @@ The build creates `dist/picker.js` and copies the Java and web-tree-sitter WebAs
 
 Temporary installations are removed when Firefox restarts.
 
+### Chrome development installation
+
+1. Run `npm run build:chrome`.
+2. Open `chrome://extensions`, enable **Developer mode**, and select **Load unpacked**.
+3. Select the `build/chrome` directory.
+4. Open a page containing supported code and click the extension icon.
+
 ### Permanent installation
 
-For standard Firefox releases, submit the built package through the [Mozilla Add-on Developer Hub](https://addons.mozilla.org/developers/) for signing.
+For standard Firefox releases, submit the built package through the [Mozilla Add-on Developer Hub](https://addons.mozilla.org/developers/) for signing. For Chrome, submit the Chrome package through the Chrome Web Store Developer Dashboard.
 
 ## How to use
 
@@ -58,9 +68,11 @@ Create the build and archive with the manifest at its root:
 
 ```powershell
 .\bundle.ps1 -FileName firefox-formatter.zip
+.\bundle.ps1 -Browser chrome -FileName chrome-formatter.zip
 ```
 
 The archive must include `dist/picker.js` and both `.wasm` files under `dist/`. Submit the ZIP through the Mozilla Developer Hub. When preparing a release, update the version in `manifest.json` and the badge above; keep the Gecko extension ID unchanged for update continuity.
+For Chrome, submit the Chrome ZIP through the Chrome Web Store Developer Dashboard.
 
 ## Permissions and privacy
 
@@ -76,4 +88,4 @@ Code detection and formatting run locally. The extension makes no runtime networ
 - Only languages with bundled parsers are supported. Markdown requires language metadata for reliable detection.
 - Source detection is intentionally conservative; short or ambiguous snippets are left unchanged.
 - Replacing an element can remove its internal components and event handlers. Use text selection to preview formatted output without changing the page.
-- Firefox restricts script injection on some internal browser pages.
+- Browsers restrict script injection on some internal browser and extension store pages.

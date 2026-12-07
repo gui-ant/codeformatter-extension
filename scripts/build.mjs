@@ -1,8 +1,14 @@
-import { copyFile, mkdir, rm } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 import { fileURLToPath } from "node:url";
 
-const distDirectory = new URL("../dist/", import.meta.url);
+const target = process.argv[2] ?? "firefox";
+if (!["firefox", "chrome"].includes(target)) {
+  throw new Error(`Unknown build target: ${target}`);
+}
+
+const root = new URL(target === "chrome" ? "../build/chrome/" : "../", import.meta.url);
+const distDirectory = new URL("dist/", root);
 await mkdir(distDirectory, { recursive: true });
 await rm(new URL("formatter.js", distDirectory), { force: true });
 
@@ -17,7 +23,7 @@ await build({
     "import.meta.url": "globalThis.__CODE_FORMATTER_MODULE_URL__",
   },
   banner: {
-    js: 'globalThis.__CODE_FORMATTER_MODULE_URL__ = browser.runtime.getURL("dist/picker.js");',
+    js: 'globalThis.__CODE_FORMATTER_MODULE_URL__ = (globalThis.browser ?? globalThis.chrome).runtime.getURL("dist/picker.js");',
   },
 });
 
@@ -34,3 +40,16 @@ await Promise.all([
     new URL("tree-sitter-java_orchard.wasm", distDirectory),
   ),
 ]);
+
+if (target === "chrome") {
+  const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url), "utf8"));
+  delete manifest.browser_specific_settings;
+  manifest.background = { service_worker: "background.js" };
+  manifest.action.default_icon = { 16: "icon.png", 32: "icon.png" };
+  manifest.icons = { 48: "icon.png", 128: "icon.png" };
+  await Promise.all([
+    writeFile(new URL("manifest.json", root), `${JSON.stringify(manifest, null, 2)}\n`),
+    copyFile(new URL("../background.js", import.meta.url), new URL("background.js", root)),
+    copyFile(new URL("../icon.png", import.meta.url), new URL("icon.png", root)),
+  ]);
+}
