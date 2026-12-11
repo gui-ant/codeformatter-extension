@@ -1,5 +1,5 @@
 {
-  "name": "extensions-firefox-codeformatter",
+  "name": "codeformatter-extension",
   "private": true,
   "type": "module",
   "scripts": {
